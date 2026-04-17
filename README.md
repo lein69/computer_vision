@@ -1,76 +1,64 @@
-# Vampire Survivors - Hand Gesture Control
-## Computer Vision Course Project
+# Vampire Survivors - Điều khiển bằng Cử chỉ Tay
+## Đồ án môn học Thị giác máy tính
 
-A Vampire Survivors-style survival game controlled by hand gestures through webcam, built for Computer Vision course.
+Một trò chơi hành động sinh tồn lấy cảm hứng từ Vampire Survivors, được điều khiển hoàn toàn bằng cử chỉ tay thông qua Webcam. Dự án sử dụng Python, Pygame và MediaPipe để nhận diện hành động của người chơi.
 
-## 📋 Features
+## 📋 Tính năng nổi bật
 
-- ✅ Real-time hand gesture recognition
-- ✅ Multiple enemy types with increasing difficulty
-- ✅ Auto-firing weapon system
-- ✅ XP collection and level-up system
-- ✅ Shield ability
-- ✅ Score tracking and survival timer
-- ✅ Camera preview overlay
+- ✅ **Điều khiển bằng tay (Hand Gesture)**: Sử dụng webcam để di chuyển, tấn công và kích hoạt kỹ năng đặc biệt.
+- ✅ **Hệ thống 5 Màn chơi**: Mad Forest, Inlaid Library, Dairy Plant, Gallo Tower và Bone Zone với kẻ thù và môi trường riêng biệt.
+- ✅ **Kỹ năng đặc biệt (Abilities)**: Hệ thống kỹ năng mạnh mẽ như Domain Expansion, Shadow Clone, Radiant Burst và Holy Shield.
+- ✅ **Hệ thống Boss**: Boss xuất hiện định kỳ mỗi 3 phút với cơ chế chiến đấu theo giai đoạn (Phases).
+- ✅ **Nâng cấp vĩnh viễn (Power-ups)**: Hệ thống tiến trình cho phép người chơi dùng tiền vàng thu thập được để nâng cấp chỉ số nhân vật.
+- ✅ **Tối ưu hóa hiệu suất**: Sử dụng texture nền gạch thay vì vẽ hình học giúp game chạy mượt mà ở 60 FPS.
 
-## 🎮 Controls
+## 🎮 Cách điều khiển
 
-### Hand Gestures (via Webcam)
+### Cử chỉ tay (Qua Webcam)
 
-| Gesture | Action |
-|---------|--------|
-| 🖐️ Open Palm (4-5 fingers) | Move player in hand direction |
-| ☝️ Point (1 finger) | Aim/shoot direction |
-| ✊ Fist (0 fingers) | Activate shield |
-| ✌️ Peace Sign (2 fingers) | Pause/Resume game |
+| Cử chỉ | Hành động |
+|:---:|---|
+| 🖐️ **Lòng bàn tay mở** | Di chuyển nhân vật theo hướng của tay |
+| ☝️ **Chỉ 1 ngón tay** | Định hướng bắn của vũ khí |
+| ✊ **Nắm đấm** | Kích hoạt Khiên thánh (Holy Shield) |
+| ✌️ **Dấu Peace (2 ngón)** | Tạm dừng hoặc Tiếp tục trò chơi |
+| 👐 **Kết hợp hai tay** | Kích hoạt các kỹ năng tối thượng (Shadow Clone, Domain Expansion...) |
 
-### Keyboard Shortcuts
+### Phím tắt bàn phím
 
-| Key | Action |
-|-----|--------|
-| `P` | Pause/Resume |
-| `C` | Toggle camera preview |
-| `ESC` | Quit game |
-| `R` | Restart (when game over) |
+| Phím | Hành động |
+|:---:|---|
+| `Q`, `E`, `R` | Kích hoạt kỹ năng ở các ô tương ứng |
+| `P` | Tạm dừng/Tiếp tục |
+| `C` | Bật/Tắt khung hiển thị Camera |
+| `ESC` | Thoát hoặc quay về Menu |
+| `R` | Chơi lại khi thua trận |
 
-## 🚀 Installation
+## 🚀 Cài đặt và Khởi chạy
 
-### Prerequisites
+### Yêu cầu hệ thống
 
-- Python 3.8 or higher
-- Webcam (built-in or external)
-- Windows/Mac/Linux
+- Python 3.8 trở lên.
+- Webcam (tích hợp hoặc rời).
 
-### Setup Steps
+### Các bước thiết lập
 
-1. **Install Python dependencies:**
+1. **Cài đặt các thư viện phụ thuộc:**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Verify installation:**
+2. **Kiểm tra cài đặt:**
    ```bash
    python -c "import cv2; import mediapipe; import pygame; print('All libraries installed!')"
    ```
 
-## 🎯 How to Play
-
-1. **Start the game:**
+3. **Khởi động trò chơi:**
    ```bash
    python main.py
    ```
 
-2. **Position your hand** in front of the webcam
-
-3. **Use open palm gesture** to move your character around the map
-
-4. **Survive** as long as possible against waves of enemies
-
-5. **Collect XP orbs** dropped by defeated enemies to level up
-
-6. **Level up** to increase your stats and get stronger
-
-## 🏗️ Project Structure
+## 🏗️ Cấu trúc dự án
 
 ```
 VS/
@@ -78,8 +66,6 @@ VS/
 ├── requirements.txt             # Python dependencies
 ├── README.md                    # This file
 ├── hand_landmarker.task         # MediaPipe hand detection model
-├── generate_sprites.py          # Generate base sprites
-├── generate_stage_sprites.py    # Generate stage-specific sprites
 │
 ├── src/                         # Source code
 │   ├── core/                    # Core game systems
@@ -105,8 +91,10 @@ VS/
 │       ├── powerup_system.py    # Permanent upgrades (13 upgrades)
 │       └── stage_system.py      # Multi-stage system (5 stages)
 │
-├── tools/                       # Development tools
-│   └── generate_sprites.py      # Sprite generator
+├── tools/                       # Development & Generation tools
+│   ├── generate_sprites.py      # Base sprite generator
+│   ├── generate_stage_sprites.py# Stage enemy sprite generator
+│   └── generate_boss_sprites.py # Boss sprite generator
 │
 └── sprites/                     # Game assets (pixel art)
     ├── player.png               # Player sprite sheet
@@ -137,98 +125,98 @@ VS/
         └── enemy_revenant.png
 ```
 
-## 📚 Technical Details
+## 📚 Chi tiết kỹ thuật
 
-### Hand Detection
+### Nhận diện bàn tay
 
-The game uses **MediaPipe** for hand tracking and landmark detection:
+Trò chơi sử dụng **MediaPipe** để theo dõi bàn tay và nhận diện các điểm mốc:
 
-- **21 hand landmarks** are detected
-- **Finger counting** algorithm determines gesture type
-- **Normalized coordinates** (0-1) for position tracking
+- Nhận diện **21 điểm mốc** trên bàn tay.
+- Thuật toán **đếm ngón tay** xác định loại cử chỉ.
+- Sử dụng **tọa độ chuẩn hóa** (0-1) để theo dõi vị trí.
 
-### Game Mechanics
+### Cơ chế trò chơi
 
-- **Procedural enemy spawning** with scaling difficulty
-- **Auto-targeting** weapons system
-- **Camera follow** with smoothing
-- **Collision detection** for projectiles and enemies
+- **Tạo kẻ thù theo quy trình** với độ khó tăng dần.
+- Hệ thống vũ khí **tự động nhắm mục tiêu**.
+- **Camera đi theo nhân vật** với hiệu ứng làm mượt.
+- **Phát hiện va chạm** giữa đạn và kẻ thù.
 
-### Performance
+### Hiệu suất
 
-- **Target FPS:** 60
-- **Hand detection:** 30 FPS
-- **Minimum requirements:** 4GB RAM, dual-core CPU
+- **FPS mục tiêu:** 60.
+- **Nhận diện tay:** 30 FPS.
+- **Cấu hình tối thiểu:** 4GB RAM, CPU lõi kép.
 
-## 🎨 Game Elements
+## 🎨 Các yếu tố trong trò chơi
 
-### Enemy Types
+### Các loại kẻ thù
 
-1. **Basic Enemy** (Red) - Standard slow enemy, 20 HP
-2. **Fast Enemy** (Orange) - Quick but weak, 10 HP
-3. **Tank Enemy** (Purple) - Slow but tough, 80 HP
-4. **Swarming Enemy** (Yellow) - Small and numerous, 5 HP
+1. **Kẻ thù cơ bản** (Đỏ) - Kẻ thù tiêu chuẩn, tốc độ chậm, 20 HP.
+2. **Kẻ thù nhanh** (Cam) - Nhanh nhưng yếu, 10 HP.
+3. **Kẻ thù chống chịu** (Tím) - Chậm nhưng máu trâu, 80 HP.
+4. **Kẻ thù bầy đàn** (Vàng) - Nhỏ và đông đảo, 5 HP.
 
-### Weapons
+### Vũ khí
 
-- **Magic Wand** - Initial weapon, balanced stats
-- **Fireball** - Area damage, slower fire rate
-- **Ice Shard** - Fast projectiles, lower damage
-- **Lightning Orb** - Medium speed, good damage
+- **Gậy phép** - Vũ khí khởi đầu, chỉ số cân bằng.
+- **Quả cầu lửa** - Sát thương diện rộng, tốc độ bắn chậm hơn.
+- **Mảnh băng** - Đạn bay nhanh, sát thương thấp hơn.
+- **Quả cầu sét** - Tốc độ trung bình, sát thương tốt.
 
-## 🔧 Customization
+## 🔧 Tùy chỉnh
 
-### Adjust Difficulty
+### Điều chỉnh độ khó
 
-Edit `enemy.py` to modify:
-- `spawn_interval`: How often enemies spawn
-- `max_enemies`: Maximum enemies on screen
-- Enemy stats (HP, speed, damage)
+Chỉnh sửa file `enemy.py` để thay đổi:
+- `spawn_interval`: Tần suất kẻ thù xuất hiện.
+- `max_enemies`: Số lượng kẻ thù tối đa trên màn hình.
+- Chỉ số kẻ thù (HP, tốc độ, sát thương).
 
-### Change Player Stats
+### Thay đổi chỉ số người chơi
 
-Edit `player.py` to modify:
-- `speed`: Player movement speed
-- `max_health`: Starting health
-- `xp_to_next_level`: XP requirements
+Chỉnh sửa file `player.py` để thay đổi:
+- `speed`: Tốc độ di chuyển của người chơi.
+- `max_health`: Máu khởi điểm.
+- `xp_to_next_level`: Yêu cầu kinh nghiệm để lên cấp.
 
-### Add New Weapons
+### Thêm vũ khí mới
 
-Create new weapon classes in `weapon.py` following the existing pattern.
+Tạo các lớp vũ khí mới trong file `weapon.py` theo mẫu có sẵn.
 
-## 🐛 Troubleshooting
+## 🐛 Xử lý sự cố
 
-### Camera not working
-- Ensure no other application is using the webcam
-- Try changing camera index in `game.py`: `cv2.VideoCapture(0)` → `cv2.VideoCapture(1)`
+### Camera không hoạt động
+- Đảm bảo không có ứng dụng nào khác đang sử dụng webcam.
+- Thử thay đổi chỉ số camera trong file `game.py`: `cv2.VideoCapture(0)` → `cv2.VideoCapture(1)`.
 
-### Hand not detected
-- Ensure good lighting
-- Keep hand within camera view
-- Adjust `min_detection_confidence` in `hand_detector.py`
+### Không nhận diện được tay
+- Đảm bảo điều kiện ánh sáng tốt.
+- Giữ tay trong tầm nhìn của camera.
+- Điều chỉnh `min_detection_confidence` trong file `hand_detector.py`.
 
-### Low FPS
-- Close other applications
-- Reduce screen resolution in `main.py`
-- Update graphics drivers
+### FPS thấp
+- Đóng các ứng dụng khác.
+- Giảm độ phân giải màn hình trong file `main.py`.
+- Cập nhật trình điều khiển đồ họa (Driver).
 
-## 📝 Grading Notes
+## 📝 Ghi chú chấm điểm
 
-This project demonstrates:
+Dự án này thể hiện:
 
-✅ **Computer Vision**: Real-time hand detection and gesture recognition  
-✅ **Object-Oriented Design**: Modular class-based architecture  
-✅ **Game Development**: Complete game loop with state management  
-✅ **Human-Computer Interaction**: Novel control scheme using CV  
+✅ **Thị giác máy tính**: Nhận diện bàn tay và cử chỉ trong thời gian thực.
+✅ **Thiết kế hướng đối tượng**: Kiến trúc dựa trên lớp theo mô-đun.
+✅ **Phát triển trò chơi**: Vòng lặp trò chơi hoàn chỉnh với quản lý trạng thái.
+✅ **Tương tác người - máy**: Cơ chế điều khiển mới lạ sử dụng CV.
 
-## 📄 License
+## 📄 Bản quyền
 
-This project is created for educational purposes as part of a Computer Vision course.
+Dự án này được tạo ra cho mục đích giáo dục như một phần của khóa học Thị giác máy tính.
 
-## 👨‍💻 Author
+## 👨‍💻 Tác giả
 
-Created for Computer Vision Course - [Dang Quoc An - KHMT17-01]
+Được thực hiện cho môn Thị giác máy tính - [Đặng Quốc An - KHMT17-01]
 
 ---
 
-**Dai Nam University🎓**
+**Trường Đại học Đại Nam 🎓**
